@@ -1,4 +1,4 @@
-# Org-wide Renovate (gekowdaniels/capstone_mercor)
+# Org-wide Renovate (gedCop/capstone_mercor)
 
 ## Problem
 Manage dependency updates across ~400 repos without per-repo Dependabot config. This repo hosts a scheduled, self-hosted Renovate GitHub Action with a global baseline config; repos may add their own overrides.
@@ -63,7 +63,7 @@ Yes - rate limits are per installation, so N apps = N independent quotas (~N x 5
 1. `.github/workflows/renovate.yml` - weekly cron, dispatch inputs (`repository`, `allow_major`, `dry_run`, `log_level`), concurrency group, discover + matrix jobs, actions pinned by SHA.
 2. `config.js` (global self-hosted config) - platform github, NO autodiscover (repo supplied per matrix job), onboarding off, `requireConfig: optional`, reads major toggle/dry-run from env.
 3. `scripts/discover.js` (or inline github-script) - property-based discovery + matrix builder.
-3. `default.json` / `renovate-baseline.json` (shared preset extended by repos, `local>gekowdaniels/capstone_mercor:default`) - baseline: `config:recommended`, grouping, minor/patch automerge, majors disabled unless env flag, schedule, PR limits (`prConcurrentLimit`, `prHourlyLimit`), `vulnerabilityAlerts`, labels, `dependencyDashboard` off by default.
+3. `default.json` / `renovate-baseline.json` (shared preset extended by repos, `local>gedCop/capstone_mercor:default`) - baseline: `config:recommended`, grouping, minor/patch automerge, majors disabled unless env flag, schedule, PR limits (`prConcurrentLimit`, `prHourlyLimit`), `vulnerabilityAlerts`, labels, `dependencyDashboard` off by default.
 4. `README.md` - architecture, GitHub App setup (permissions: contents, PRs, issues, workflows, metadata RW; org custom property read), creating the custom property, opt-in steps, repo override example, manual major-upgrade runbook, rollout plan.
 5. `.github/workflows/validate.yml` - `renovate-config-validator` on PRs to this repo.
 6. (Optional) `renovate.json` for this repo to self-update action pins.
